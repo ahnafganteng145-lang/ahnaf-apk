@@ -34,6 +34,34 @@ jobs:
           npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor-community/text-to-speech@6
           npx cap add android
           sed -i 's#</manifest>#<queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries></manifest>#' android/app/src/main/AndroidManifest.xml
+                    # IKON RESMI NAPSZ
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          mkdir -p android/app/src/main/res/values
+          mkdir -p android/app/src/main/res/mipmap-anydpi-v26
+
+          cp ../IMG_20261228_193707_032.png android/app/src/main/res/drawable-nodpi/napsz_logo.png
+
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            mkdir -p android/app/src/main/res/mipmap-$d
+            cp ../IMG_20261228_193707_032.png android/app/src/main/res/mipmap-$d/ic_launcher.png
+            cp ../IMG_20261228_193707_032.png android/app/src/main/res/mipmap-$d/ic_launcher_round.png
+          done
+
+          cat > android/app/src/main/res/values/napsz_icon.xml <<'EOF'
+          <resources>
+              <color name="napsz_icon_background">#6D28D9</color>
+          </resources>
+          EOF
+
+          for name in ic_launcher ic_launcher_round; do
+            cat > android/app/src/main/res/mipmap-anydpi-v26/$name.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/napsz_icon_background"/>
+              <foreground android:drawable="@drawable/napsz_logo"/>
+          </adaptive-icon>
+          EOF
+          done
           cd android
           ./gradlew assembleDebug
       - name: Buat link unduh
