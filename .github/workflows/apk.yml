@@ -29,7 +29,7 @@ jobs:
           open(f,"w",encoding="utf-8").write(s)
           PY
           cd p
-          echo '{"appId":"com.ahnafai.app","appName":"Ahnaf AI","webDir":"www","backgroundColor":"#000000"}' > capacitor.config.json
+          echo '{"appId":"com.ahnafai.app","appName":"napsz","webDir":"www","backgroundColor":"#000000"}' > capacitor.config.json
           npm init -y
           npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor-community/text-to-speech@6
           npx cap add android
